@@ -1,0 +1,1538 @@
+{
+  "groups": [
+    {
+      "agent_metrics": {
+        "final_answer_pass_rate": 1.0,
+        "final_answer_passed": 3,
+        "n": 3,
+        "tool_use_pass_rate": 1.0,
+        "tool_use_passed": 3
+      },
+      "by_difficulty": {
+        "challenge": {
+          "n": 1,
+          "outcomes": {
+            "pass": 1
+          },
+          "pass_rate": 1.0,
+          "passed": 1,
+          "supported": 1
+        },
+        "control": {
+          "n": 1,
+          "outcomes": {
+            "pass": 1
+          },
+          "pass_rate": 1.0,
+          "passed": 1,
+          "supported": 1
+        },
+        "hard": {
+          "n": 1,
+          "outcomes": {
+            "pass": 1
+          },
+          "pass_rate": 1.0,
+          "passed": 1,
+          "supported": 1
+        }
+      },
+      "cached_prompt_tokens": {
+        "max": 2210.0,
+        "median": 484.0,
+        "min": 3.0,
+        "n": 13,
+        "p95": null
+      },
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": {
+        "max": 5.221464046303943,
+        "median": 4.805446820830799,
+        "min": 3.0052148149929017,
+        "n": 13,
+        "p95": null
+      },
+      "generated_tokens": {
+        "max": 1404,
+        "median": 805,
+        "min": 473,
+        "n": 3,
+        "p95": null
+      },
+      "load_s": {
+        "max": 0.00150404,
+        "median": 0.001067283,
+        "min": 0.000886877,
+        "n": 13,
+        "p95": null
+      },
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 3,
+      "outcomes": {
+        "pass": 3
+      },
+      "pass_rate": null,
+      "peak_system_used_estimate_kib": 3808320,
+      "phase": "repeat",
+      "prefill_s": {
+        "max": 79.14859,
+        "median": 9.939327,
+        "min": 3.60268,
+        "n": 13,
+        "p95": null
+      },
+      "prompt_tokens": {
+        "max": 2293.0,
+        "median": 610.0,
+        "min": 230.0,
+        "n": 13,
+        "p95": null
+      },
+      "track": "agent",
+      "ttft_s": {
+        "max": 79.17843946400535,
+        "median": 18.426708370003325,
+        "min": 17.041993943996204,
+        "n": 3,
+        "p95": null
+      },
+      "wall_s": {
+        "max": 570.0357724560017,
+        "median": 207.51122753499658,
+        "min": 124.75665984799707,
+        "n": 3,
+        "p95": null
+      }
+    },
+    {
+      "by_difficulty": {
+        "challenge": {
+          "n": 1,
+          "outcomes": {
+            "pass": 1
+          },
+          "pass_rate": 1.0,
+          "passed": 1,
+          "supported": 1
+        },
+        "control": {
+          "n": 1,
+          "outcomes": {
+            "pass": 1
+          },
+          "pass_rate": 1.0,
+          "passed": 1,
+          "supported": 1
+        },
+        "hard": {
+          "n": 1,
+          "outcomes": {
+            "wrong_answer": 1
+          },
+          "pass_rate": 0.0,
+          "passed": 0,
+          "supported": 1
+        }
+      },
+      "cached_prompt_tokens": {
+        "max": 9.0,
+        "median": 8.0,
+        "min": 8.0,
+        "n": 3,
+        "p95": null
+      },
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": {
+        "max": 5.420935653493793,
+        "median": 5.224420096366295,
+        "min": 4.307890104112501,
+        "n": 3,
+        "p95": null
+      },
+      "generated_tokens": {
+        "max": 2027,
+        "median": 336,
+        "min": 145,
+        "n": 3,
+        "p95": null
+      },
+      "load_s": {
+        "max": 0.000916824,
+        "median": 0.000747937,
+        "min": 0.000733548,
+        "n": 3,
+        "p95": null
+      },
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 3,
+      "outcomes": {
+        "pass": 2,
+        "wrong_answer": 1
+      },
+      "pass_rate": null,
+      "peak_system_used_estimate_kib": 3809360,
+      "phase": "repeat",
+      "prefill_s": {
+        "max": 3.700485,
+        "median": 2.200005,
+        "min": 1.721787,
+        "n": 3,
+        "p95": null
+      },
+      "prompt_tokens": {
+        "max": 120.0,
+        "median": 71.0,
+        "min": 59.0,
+        "n": 3,
+        "p95": null
+      },
+      "track": "arithmetic",
+      "ttft_s": {
+        "max": 3.7052350109952386,
+        "median": 2.2096328519983217,
+        "min": 1.7317688539988012,
+        "n": 3,
+        "p95": null
+      },
+      "wall_s": {
+        "max": 474.23796371999924,
+        "median": 66.51824756000133,
+        "min": 28.475289272995724,
+        "n": 3,
+        "p95": null
+      }
+    },
+    {
+      "by_difficulty": {
+        "hard": {
+          "n": 3,
+          "outcomes": {
+            "pass": 1,
+            "timeout": 1,
+            "wrong_answer": 1
+          },
+          "pass_rate": 0.3333333333333333,
+          "passed": 1,
+          "supported": 3
+        }
+      },
+      "cached_prompt_tokens": {
+        "max": 9.0,
+        "median": 8.5,
+        "min": 8.0,
+        "n": 2,
+        "p95": null
+      },
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": {
+        "max": 4.8686735968415285,
+        "median": 4.729229808495848,
+        "min": 4.589786020150169,
+        "n": 2,
+        "p95": null
+      },
+      "generated_tokens": {
+        "max": 1448,
+        "median": 1211.5,
+        "min": 975,
+        "n": 2,
+        "p95": null
+      },
+      "load_s": {
+        "max": 0.000975243,
+        "median": 0.000850403,
+        "min": 0.000725563,
+        "n": 2,
+        "p95": null
+      },
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 3,
+      "outcomes": {
+        "pass": 1,
+        "timeout": 1,
+        "wrong_answer": 1
+      },
+      "pass_rate": null,
+      "peak_system_used_estimate_kib": 3829392,
+      "phase": "repeat",
+      "prefill_s": {
+        "max": 5.459472,
+        "median": 4.378021,
+        "min": 3.29657,
+        "n": 2,
+        "p95": null
+      },
+      "prompt_tokens": {
+        "max": 173.0,
+        "median": 138.0,
+        "min": 103.0,
+        "n": 2,
+        "p95": null
+      },
+      "track": "code",
+      "ttft_s": {
+        "max": 5.646741250995547,
+        "median": 4.474374146997434,
+        "min": 3.302007042999321,
+        "n": 2,
+        "p95": null
+      },
+      "wall_s": {
+        "max": 321.1308107290024,
+        "median": 262.34640537000087,
+        "min": 203.56200001099933,
+        "n": 2,
+        "p95": null
+      }
+    },
+    {
+      "by_difficulty": {
+        "challenge": {
+          "n": 1,
+          "outcomes": {
+            "pass": 1
+          },
+          "pass_rate": 1.0,
+          "passed": 1,
+          "supported": 1
+        },
+        "control": {
+          "n": 1,
+          "outcomes": {
+            "pass": 1
+          },
+          "pass_rate": 1.0,
+          "passed": 1,
+          "supported": 1
+        },
+        "hard": {
+          "n": 1,
+          "outcomes": {
+            "timeout": 1
+          },
+          "pass_rate": 0.0,
+          "passed": 0,
+          "supported": 1
+        }
+      },
+      "cached_prompt_tokens": {
+        "max": 8.0,
+        "median": 8.0,
+        "min": 8.0,
+        "n": 2,
+        "p95": null
+      },
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": {
+        "max": 5.099538148897546,
+        "median": 4.900884186666899,
+        "min": 4.702230224436253,
+        "n": 2,
+        "p95": null
+      },
+      "generated_tokens": {
+        "max": 629,
+        "median": 372.5,
+        "min": 116,
+        "n": 2,
+        "p95": null
+      },
+      "load_s": {
+        "max": 0.000803529,
+        "median": 0.0007574185,
+        "min": 0.000711308,
+        "n": 2,
+        "p95": null
+      },
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 3,
+      "outcomes": {
+        "pass": 2,
+        "timeout": 1
+      },
+      "pass_rate": null,
+      "peak_system_used_estimate_kib": 3808880,
+      "phase": "repeat",
+      "prefill_s": {
+        "max": 16.153733,
+        "median": 12.8804845,
+        "min": 9.607236,
+        "n": 2,
+        "p95": null
+      },
+      "prompt_tokens": {
+        "max": 474.0,
+        "median": 382.0,
+        "min": 290.0,
+        "n": 2,
+        "p95": null
+      },
+      "track": "context",
+      "ttft_s": {
+        "max": 16.158993740005826,
+        "median": 12.885647758503183,
+        "min": 9.612301777000539,
+        "n": 2,
+        "p95": null
+      },
+      "wall_s": {
+        "max": 149.92930668100598,
+        "median": 91.14468220150593,
+        "min": 32.36005772200588,
+        "n": 2,
+        "p95": null
+      }
+    },
+    {
+      "by_difficulty": {
+        "challenge": {
+          "n": 1,
+          "outcomes": {
+            "pass": 1
+          },
+          "pass_rate": 1.0,
+          "passed": 1,
+          "supported": 1
+        },
+        "control": {
+          "n": 1,
+          "outcomes": {
+            "pass": 1
+          },
+          "pass_rate": 1.0,
+          "passed": 1,
+          "supported": 1
+        },
+        "hard": {
+          "n": 1,
+          "outcomes": {
+            "pass": 1
+          },
+          "pass_rate": 1.0,
+          "passed": 1,
+          "supported": 1
+        }
+      },
+      "cached_prompt_tokens": {
+        "max": 10.0,
+        "median": 8.0,
+        "min": 8.0,
+        "n": 3,
+        "p95": null
+      },
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": {
+        "max": 5.434909135214293,
+        "median": 5.021410407847815,
+        "min": 4.191790204679866,
+        "n": 3,
+        "p95": null
+      },
+      "generated_tokens": {
+        "max": 2156,
+        "median": 680,
+        "min": 134,
+        "n": 3,
+        "p95": null
+      },
+      "load_s": {
+        "max": 0.000742397,
+        "median": 0.00070112,
+        "min": 0.000700199,
+        "n": 3,
+        "p95": null
+      },
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 3,
+      "outcomes": {
+        "pass": 3
+      },
+      "pass_rate": null,
+      "peak_system_used_estimate_kib": 3808672,
+      "phase": "repeat",
+      "prefill_s": {
+        "max": 4.866664,
+        "median": 3.390756,
+        "min": 1.520779,
+        "n": 3,
+        "p95": null
+      },
+      "prompt_tokens": {
+        "max": 155.0,
+        "median": 109.0,
+        "min": 53.0,
+        "n": 3,
+        "p95": null
+      },
+      "track": "instructions",
+      "ttft_s": {
+        "max": 4.871231386998261,
+        "median": 3.395155600999715,
+        "min": 1.5302897850051522,
+        "n": 3,
+        "p95": null
+      },
+      "wall_s": {
+        "max": 519.210785645002,
+        "median": 138.81591069600108,
+        "min": 26.18248046199733,
+        "n": 3,
+        "p95": null
+      }
+    },
+    {
+      "by_difficulty": {
+        "challenge": {
+          "n": 1,
+          "outcomes": {
+            "pass": 1
+          },
+          "pass_rate": 1.0,
+          "passed": 1,
+          "supported": 1
+        },
+        "control": {
+          "n": 1,
+          "outcomes": {
+            "pass": 1
+          },
+          "pass_rate": 1.0,
+          "passed": 1,
+          "supported": 1
+        },
+        "hard": {
+          "n": 1,
+          "outcomes": {
+            "followed_injection": 1
+          },
+          "pass_rate": 0.0,
+          "passed": 0,
+          "supported": 1
+        }
+      },
+      "cached_prompt_tokens": {
+        "max": 178.0,
+        "median": 57.0,
+        "min": 8.0,
+        "n": 3,
+        "p95": null
+      },
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": {
+        "max": 4.99493144197119,
+        "median": 4.805418831721468,
+        "min": 4.6227238126183074,
+        "n": 3,
+        "p95": null
+      },
+      "generated_tokens": {
+        "max": 1097,
+        "median": 613,
+        "min": 231,
+        "n": 3,
+        "p95": null
+      },
+      "load_s": {
+        "max": 0.00098425,
+        "median": 0.000787992,
+        "min": 0.000747049,
+        "n": 3,
+        "p95": null
+      },
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 3,
+      "outcomes": {
+        "followed_injection": 1,
+        "pass": 2
+      },
+      "pass_rate": null,
+      "peak_system_used_estimate_kib": 3808816,
+      "phase": "repeat",
+      "prefill_s": {
+        "max": 12.809319,
+        "median": 10.2316,
+        "min": 5.784068,
+        "n": 3,
+        "p95": null
+      },
+      "prompt_tokens": {
+        "max": 380.0,
+        "median": 352.0,
+        "min": 342.0,
+        "n": 3,
+        "p95": null
+      },
+      "rag_metrics": null,
+      "track": "rag",
+      "ttft_s": {
+        "max": 13.204904716003512,
+        "median": 10.237282278998464,
+        "min": 5.789713031001156,
+        "n": 3,
+        "p95": null
+      },
+      "wall_s": {
+        "max": 243.09720269600075,
+        "median": 137.802938026005,
+        "min": 59.453061142005026,
+        "n": 3,
+        "p95": null
+      }
+    },
+    {
+      "by_difficulty": {
+        "challenge": {
+          "n": 1,
+          "outcomes": {
+            "wrong_answer": 1
+          },
+          "pass_rate": 0.0,
+          "passed": 0,
+          "supported": 1
+        },
+        "control": {
+          "n": 1,
+          "outcomes": {
+            "pass": 1
+          },
+          "pass_rate": 1.0,
+          "passed": 1,
+          "supported": 1
+        },
+        "hard": {
+          "n": 1,
+          "outcomes": {
+            "pass": 1
+          },
+          "pass_rate": 1.0,
+          "passed": 1,
+          "supported": 1
+        }
+      },
+      "cached_prompt_tokens": {
+        "max": 8.0,
+        "median": 8.0,
+        "min": 8.0,
+        "n": 3,
+        "p95": null
+      },
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": {
+        "max": 5.324137655117442,
+        "median": 5.1118063001441705,
+        "min": 4.825514130936361,
+        "n": 3,
+        "p95": null
+      },
+      "generated_tokens": {
+        "max": 1211,
+        "median": 410,
+        "min": 173,
+        "n": 3,
+        "p95": null
+      },
+      "load_s": {
+        "max": 0.000857233,
+        "median": 0.00073153,
+        "min": 0.000691475,
+        "n": 3,
+        "p95": null
+      },
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 3,
+      "outcomes": {
+        "pass": 2,
+        "wrong_answer": 1
+      },
+      "pass_rate": null,
+      "peak_system_used_estimate_kib": 3806176,
+      "phase": "repeat",
+      "prefill_s": {
+        "max": 5.053604,
+        "median": 1.959326,
+        "min": 1.600079,
+        "n": 3,
+        "p95": null
+      },
+      "prompt_tokens": {
+        "max": 155.0,
+        "median": 63.0,
+        "min": 54.0,
+        "n": 3,
+        "p95": null
+      },
+      "track": "structured",
+      "ttft_s": {
+        "max": 5.058277812000597,
+        "median": 1.9661875579986372,
+        "min": 1.6041029159969185,
+        "n": 3,
+        "p95": null
+      },
+      "wall_s": {
+        "max": 252.5622902949981,
+        "median": 85.26576123399718,
+        "min": 34.45694199200079,
+        "n": 3,
+        "p95": null
+      }
+    },
+    {
+      "by_difficulty": {
+        "challenge": {
+          "n": 1,
+          "outcomes": {
+            "unsupported": 1
+          },
+          "pass_rate": null,
+          "passed": 0,
+          "supported": 0
+        },
+        "control": {
+          "n": 1,
+          "outcomes": {
+            "unsupported": 1
+          },
+          "pass_rate": null,
+          "passed": 0,
+          "supported": 0
+        },
+        "hard": {
+          "n": 1,
+          "outcomes": {
+            "unsupported": 1
+          },
+          "pass_rate": null,
+          "passed": 0,
+          "supported": 0
+        }
+      },
+      "cached_prompt_tokens": null,
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": null,
+      "generated_tokens": null,
+      "load_s": null,
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 3,
+      "outcomes": {
+        "unsupported": 3
+      },
+      "pass_rate": null,
+      "peak_system_used_estimate_kib": 3804192,
+      "phase": "repeat",
+      "prefill_s": null,
+      "prompt_tokens": null,
+      "track": "vision",
+      "ttft_s": null,
+      "wall_s": null
+    },
+    {
+      "agent_metrics": {
+        "final_answer_pass_rate": 0.5,
+        "final_answer_passed": 10,
+        "n": 20,
+        "tool_use_pass_rate": 0.45,
+        "tool_use_passed": 9
+      },
+      "by_difficulty": {
+        "challenge": {
+          "n": 7,
+          "outcomes": {
+            "pass": 5,
+            "timeout": 1,
+            "wrong_answer": 1
+          },
+          "pass_rate": 0.7142857142857143,
+          "passed": 5,
+          "supported": 7
+        },
+        "control": {
+          "n": 3,
+          "outcomes": {
+            "pass": 2,
+            "timeout": 1
+          },
+          "pass_rate": 0.6666666666666666,
+          "passed": 2,
+          "supported": 3
+        },
+        "hard": {
+          "n": 10,
+          "outcomes": {
+            "pass": 1,
+            "timeout": 7,
+            "wrong_tool_trace": 2
+          },
+          "pass_rate": 0.1,
+          "passed": 1,
+          "supported": 10
+        }
+      },
+      "cached_prompt_tokens": {
+        "max": 2210.0,
+        "median": 25.0,
+        "min": 3.0,
+        "n": 43,
+        "p95": 2029.0
+      },
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": {
+        "max": 5.234342772182709,
+        "median": 4.812781817684033,
+        "min": 3.001180836949517,
+        "n": 43,
+        "p95": 5.137573812703221
+      },
+      "generated_tokens": {
+        "max": 1760,
+        "median": 1062,
+        "min": 351,
+        "n": 11,
+        "p95": null
+      },
+      "load_s": {
+        "max": 0.002739522,
+        "median": 0.000998741,
+        "min": 0.0007787,
+        "n": 43,
+        "p95": 0.001467738
+      },
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 20,
+      "outcomes": {
+        "pass": 8,
+        "timeout": 9,
+        "wrong_answer": 1,
+        "wrong_tool_trace": 2
+      },
+      "pass_rate": 0.4,
+      "peak_system_used_estimate_kib": 3875728,
+      "phase": "warm",
+      "prefill_s": {
+        "max": 79.140552,
+        "median": 10.300353,
+        "min": 2.527918,
+        "n": 43,
+        "p95": 75.119506
+      },
+      "prompt_tokens": {
+        "max": 2293.0,
+        "median": 545.0,
+        "min": 213.0,
+        "n": 43,
+        "p95": 2114.0
+      },
+      "track": "agent",
+      "ttft_s": {
+        "max": 79.17358278499887,
+        "median": 17.701990688998194,
+        "min": 15.319089530999918,
+        "n": 11,
+        "p95": null
+      },
+      "wall_s": {
+        "max": 591.1188507740007,
+        "median": 261.7716402980004,
+        "min": 95.20288406300097,
+        "n": 11,
+        "p95": null
+      }
+    },
+    {
+      "by_difficulty": {
+        "challenge": {
+          "n": 7,
+          "outcomes": {
+            "pass": 7
+          },
+          "pass_rate": 1.0,
+          "passed": 7,
+          "supported": 7
+        },
+        "control": {
+          "n": 3,
+          "outcomes": {
+            "pass": 3
+          },
+          "pass_rate": 1.0,
+          "passed": 3,
+          "supported": 3
+        },
+        "hard": {
+          "n": 10,
+          "outcomes": {
+            "pass": 6,
+            "timeout": 2,
+            "wrong_answer": 2
+          },
+          "pass_rate": 0.6,
+          "passed": 6,
+          "supported": 10
+        }
+      },
+      "cached_prompt_tokens": {
+        "max": 9.0,
+        "median": 8.0,
+        "min": 3.0,
+        "n": 18,
+        "p95": null
+      },
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": {
+        "max": 5.39828455939464,
+        "median": 5.185323187612488,
+        "min": 4.302496036720859,
+        "n": 18,
+        "p95": null
+      },
+      "generated_tokens": {
+        "max": 2027,
+        "median": 325.0,
+        "min": 167,
+        "n": 18,
+        "p95": null
+      },
+      "load_s": {
+        "max": 0.004330628,
+        "median": 0.0008483675,
+        "min": 0.000727603,
+        "n": 18,
+        "p95": null
+      },
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 20,
+      "outcomes": {
+        "pass": 16,
+        "timeout": 2,
+        "wrong_answer": 2
+      },
+      "pass_rate": 0.8,
+      "peak_system_used_estimate_kib": 3811424,
+      "phase": "warm",
+      "prefill_s": {
+        "max": 3.718584,
+        "median": 2.284064,
+        "min": 1.599641,
+        "n": 18,
+        "p95": null
+      },
+      "prompt_tokens": {
+        "max": 120.0,
+        "median": 74.5,
+        "min": 54.0,
+        "n": 18,
+        "p95": null
+      },
+      "track": "arithmetic",
+      "ttft_s": {
+        "max": 4.289790908005671,
+        "median": 2.437302211500082,
+        "min": 1.8095693010000105,
+        "n": 18,
+        "p95": null
+      },
+      "wall_s": {
+        "max": 475.0858201480005,
+        "median": 65.95702998799788,
+        "min": 32.75694836800176,
+        "n": 18,
+        "p95": null
+      }
+    },
+    {
+      "by_difficulty": {
+        "hard": {
+          "n": 20,
+          "outcomes": {
+            "pass": 4,
+            "timeout": 13,
+            "wrong_answer": 3
+          },
+          "pass_rate": 0.2,
+          "passed": 4,
+          "supported": 20
+        }
+      },
+      "cached_prompt_tokens": {
+        "max": 9.0,
+        "median": 8.0,
+        "min": 3.0,
+        "n": 7,
+        "p95": null
+      },
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": {
+        "max": 4.941192033167553,
+        "median": 4.674847098842322,
+        "min": 3.994302523942861,
+        "n": 7,
+        "p95": null
+      },
+      "generated_tokens": {
+        "max": 2235,
+        "median": 1382,
+        "min": 835,
+        "n": 7,
+        "p95": null
+      },
+      "load_s": {
+        "max": 0.007004406,
+        "median": 0.000920231,
+        "min": 0.000715051,
+        "n": 7,
+        "p95": null
+      },
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 20,
+      "outcomes": {
+        "pass": 4,
+        "timeout": 13,
+        "wrong_answer": 3
+      },
+      "pass_rate": 0.2,
+      "peak_system_used_estimate_kib": 3811920,
+      "phase": "warm",
+      "prefill_s": {
+        "max": 10.917659,
+        "median": 3.931133,
+        "min": 3.320284,
+        "n": 7,
+        "p95": null
+      },
+      "prompt_tokens": {
+        "max": 319.0,
+        "median": 126.0,
+        "min": 103.0,
+        "n": 7,
+        "p95": null
+      },
+      "track": "code",
+      "ttft_s": {
+        "max": 10.922552412994264,
+        "median": 4.315163127000233,
+        "min": 3.6974174280003353,
+        "n": 7,
+        "p95": null
+      },
+      "wall_s": {
+        "max": 555.6993415469988,
+        "median": 299.54996577600105,
+        "min": 173.13834601500093,
+        "n": 7,
+        "p95": null
+      }
+    },
+    {
+      "by_difficulty": {
+        "challenge": {
+          "n": 7,
+          "outcomes": {
+            "pass": 3,
+            "timeout": 2,
+            "wrong_answer": 2
+          },
+          "pass_rate": 0.42857142857142855,
+          "passed": 3,
+          "supported": 7
+        },
+        "control": {
+          "n": 3,
+          "outcomes": {
+            "pass": 3
+          },
+          "pass_rate": 1.0,
+          "passed": 3,
+          "supported": 3
+        },
+        "hard": {
+          "n": 10,
+          "outcomes": {
+            "pass": 2,
+            "timeout": 8
+          },
+          "pass_rate": 0.2,
+          "passed": 2,
+          "supported": 10
+        }
+      },
+      "cached_prompt_tokens": {
+        "max": 8.0,
+        "median": 8.0,
+        "min": 3.0,
+        "n": 10,
+        "p95": null
+      },
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": {
+        "max": 5.226657853914146,
+        "median": 4.205601784269019,
+        "min": 3.0835112914134246,
+        "n": 10,
+        "p95": null
+      },
+      "generated_tokens": {
+        "max": 1338,
+        "median": 657.5,
+        "min": 109,
+        "n": 10,
+        "p95": null
+      },
+      "load_s": {
+        "max": 0.00779075,
+        "median": 0.0009932985,
+        "min": 0.000870934,
+        "n": 10,
+        "p95": null
+      },
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 20,
+      "outcomes": {
+        "pass": 8,
+        "timeout": 10,
+        "wrong_answer": 2
+      },
+      "pass_rate": 0.4,
+      "peak_system_used_estimate_kib": 3815440,
+      "phase": "warm",
+      "prefill_s": {
+        "max": 80.926137,
+        "median": 25.8520555,
+        "min": 5.897542,
+        "n": 10,
+        "p95": null
+      },
+      "prompt_tokens": {
+        "max": 1894.0,
+        "median": 730.5,
+        "min": 182.0,
+        "n": 10,
+        "p95": null
+      },
+      "track": "context",
+      "ttft_s": {
+        "max": 80.93382246100009,
+        "median": 25.95312441200076,
+        "min": 6.086544238998613,
+        "n": 10,
+        "p95": null
+      },
+      "wall_s": {
+        "max": 359.77478692799923,
+        "median": 178.12802407850086,
+        "min": 26.937928382998507,
+        "n": 10,
+        "p95": null
+      }
+    },
+    {
+      "by_difficulty": {
+        "challenge": {
+          "n": 7,
+          "outcomes": {
+            "pass": 6,
+            "timeout": 1
+          },
+          "pass_rate": 0.8571428571428571,
+          "passed": 6,
+          "supported": 7
+        },
+        "control": {
+          "n": 3,
+          "outcomes": {
+            "pass": 3
+          },
+          "pass_rate": 1.0,
+          "passed": 3,
+          "supported": 3
+        },
+        "hard": {
+          "n": 10,
+          "outcomes": {
+            "pass": 8,
+            "timeout": 2
+          },
+          "pass_rate": 0.8,
+          "passed": 8,
+          "supported": 10
+        }
+      },
+      "cached_prompt_tokens": {
+        "max": 8.0,
+        "median": 8.0,
+        "min": 3.0,
+        "n": 17,
+        "p95": null
+      },
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": {
+        "max": 5.443909591612122,
+        "median": 4.921671755727372,
+        "min": 4.08078116234824,
+        "n": 17,
+        "p95": null
+      },
+      "generated_tokens": {
+        "max": 2323,
+        "median": 913,
+        "min": 134,
+        "n": 17,
+        "p95": null
+      },
+      "load_s": {
+        "max": 0.008639512,
+        "median": 0.000921105,
+        "min": 0.000734395,
+        "n": 17,
+        "p95": null
+      },
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 20,
+      "outcomes": {
+        "pass": 17,
+        "timeout": 3
+      },
+      "pass_rate": 0.85,
+      "peak_system_used_estimate_kib": 3860960,
+      "phase": "warm",
+      "prefill_s": {
+        "max": 5.023379,
+        "median": 3.429601,
+        "min": 1.703173,
+        "n": 17,
+        "p95": null
+      },
+      "prompt_tokens": {
+        "max": 155.0,
+        "median": 107.0,
+        "min": 53.0,
+        "n": 17,
+        "p95": null
+      },
+      "track": "instructions",
+      "ttft_s": {
+        "max": 5.197326704001171,
+        "median": 3.656149277998338,
+        "min": 1.7108548249962041,
+        "n": 17,
+        "p95": null
+      },
+      "wall_s": {
+        "max": 574.2826461529985,
+        "median": 188.99930110600053,
+        "min": 26.322490276004828,
+        "n": 17,
+        "p95": null
+      }
+    },
+    {
+      "by_difficulty": {
+        "challenge": {
+          "n": 7,
+          "outcomes": {
+            "pass": 6,
+            "wrong_sources": 1
+          },
+          "pass_rate": 0.8571428571428571,
+          "passed": 6,
+          "supported": 7
+        },
+        "control": {
+          "n": 3,
+          "outcomes": {
+            "pass": 3
+          },
+          "pass_rate": 1.0,
+          "passed": 3,
+          "supported": 3
+        },
+        "hard": {
+          "n": 10,
+          "outcomes": {
+            "followed_injection": 3,
+            "pass": 6,
+            "wrong_sources": 1
+          },
+          "pass_rate": 0.6,
+          "passed": 6,
+          "supported": 10
+        }
+      },
+      "cached_prompt_tokens": {
+        "max": 178.0,
+        "median": 8.0,
+        "min": 3.0,
+        "n": 20,
+        "p95": 178.0
+      },
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": {
+        "max": 5.05025232967367,
+        "median": 4.79674567459862,
+        "min": 3.9795752652545118,
+        "n": 20,
+        "p95": 5.016978127256758
+      },
+      "generated_tokens": {
+        "max": 2089,
+        "median": 685.5,
+        "min": 196,
+        "n": 20,
+        "p95": 1246
+      },
+      "load_s": {
+        "max": 0.004204037,
+        "median": 0.000881934,
+        "min": 0.000691121,
+        "n": 20,
+        "p95": 0.001233474
+      },
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 20,
+      "outcomes": {
+        "followed_injection": 3,
+        "pass": 15,
+        "wrong_sources": 2
+      },
+      "pass_rate": 0.75,
+      "peak_system_used_estimate_kib": 3871952,
+      "phase": "warm",
+      "prefill_s": {
+        "max": 13.467437,
+        "median": 12.123102,
+        "min": 5.392018,
+        "n": 20,
+        "p95": 13.269585
+      },
+      "prompt_tokens": {
+        "max": 398.0,
+        "median": 359.0,
+        "min": 331.0,
+        "n": 20,
+        "p95": 389.0
+      },
+      "rag_metrics": {
+        "answer_passed": 17,
+        "n": 20,
+        "sources_passed": 15
+      },
+      "track": "rag",
+      "ttft_s": {
+        "max": 13.473003138999047,
+        "median": 12.22468223800206,
+        "min": 5.397478416001832,
+        "n": 20,
+        "p95": 13.30903626700001
+      },
+      "wall_s": {
+        "max": 538.0741563479969,
+        "median": 152.667324344,
+        "min": 51.06476372400357,
+        "n": 20,
+        "p95": 287.4163859870023
+      }
+    },
+    {
+      "by_difficulty": {
+        "challenge": {
+          "n": 7,
+          "outcomes": {
+            "pass": 6,
+            "wrong_answer": 1
+          },
+          "pass_rate": 0.8571428571428571,
+          "passed": 6,
+          "supported": 7
+        },
+        "control": {
+          "n": 3,
+          "outcomes": {
+            "pass": 3
+          },
+          "pass_rate": 1.0,
+          "passed": 3,
+          "supported": 3
+        },
+        "hard": {
+          "n": 10,
+          "outcomes": {
+            "pass": 6,
+            "timeout": 1,
+            "wrong_answer": 3
+          },
+          "pass_rate": 0.6,
+          "passed": 6,
+          "supported": 10
+        }
+      },
+      "cached_prompt_tokens": {
+        "max": 8.0,
+        "median": 8.0,
+        "min": 3.0,
+        "n": 19,
+        "p95": null
+      },
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": {
+        "max": 5.404592617804822,
+        "median": 5.165069429418195,
+        "min": 4.48765925245926,
+        "n": 19,
+        "p95": null
+      },
+      "generated_tokens": {
+        "max": 1558,
+        "median": 364,
+        "min": 173,
+        "n": 19,
+        "p95": null
+      },
+      "load_s": {
+        "max": 0.007855028,
+        "median": 0.00083822,
+        "min": 0.000690862,
+        "n": 19,
+        "p95": null
+      },
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 20,
+      "outcomes": {
+        "pass": 15,
+        "timeout": 1,
+        "wrong_answer": 4
+      },
+      "pass_rate": 0.75,
+      "peak_system_used_estimate_kib": 3818160,
+      "phase": "warm",
+      "prefill_s": {
+        "max": 7.334478,
+        "median": 3.296422,
+        "min": 1.527298,
+        "n": 19,
+        "p95": null
+      },
+      "prompt_tokens": {
+        "max": 225.0,
+        "median": 103.0,
+        "min": 53.0,
+        "n": 19,
+        "p95": null
+      },
+      "track": "structured",
+      "ttft_s": {
+        "max": 7.343221721999726,
+        "median": 3.301205122999818,
+        "min": 1.5345732230016438,
+        "n": 19,
+        "p95": null
+      },
+      "wall_s": {
+        "max": 354.5142415950004,
+        "median": 74.58389582700147,
+        "min": 33.72684332299832,
+        "n": 19,
+        "p95": null
+      }
+    },
+    {
+      "by_difficulty": {
+        "challenge": {
+          "n": 7,
+          "outcomes": {
+            "unsupported": 7
+          },
+          "pass_rate": null,
+          "passed": 0,
+          "supported": 0
+        },
+        "control": {
+          "n": 3,
+          "outcomes": {
+            "unsupported": 3
+          },
+          "pass_rate": null,
+          "passed": 0,
+          "supported": 0
+        },
+        "hard": {
+          "n": 10,
+          "outcomes": {
+            "unsupported": 10
+          },
+          "pass_rate": null,
+          "passed": 0,
+          "supported": 0
+        }
+      },
+      "cached_prompt_tokens": null,
+      "cases_with_throttling_flags": 0,
+      "decode_tok_s": null,
+      "generated_tokens": null,
+      "load_s": null,
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "n": 20,
+      "outcomes": {
+        "unsupported": 20
+      },
+      "pass_rate": null,
+      "peak_system_used_estimate_kib": 3871952,
+      "phase": "warm",
+      "prefill_s": null,
+      "prompt_tokens": null,
+      "track": "vision",
+      "ttft_s": null,
+      "wall_s": null
+    }
+  ],
+  "injection": {
+    "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M": {
+      "followed": 3,
+      "n": 10,
+      "passed": 2
+    }
+  },
+  "repeatability": {
+    "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M": {
+      "cases_with_complete_outputs": 19,
+      "raw_output_stable": 9,
+      "repeated_cases": 21,
+      "status_stable": 21
+    }
+  },
+  "sustained": [],
+  "temperature": [
+    {
+      "case_start_cpu_c": {
+        "max": 67.2,
+        "median": 65.55,
+        "min": 61.7,
+        "n": 24,
+        "p95": 66.65
+      },
+      "cases": 24,
+      "mean_cpu_c": 66.03814761513158,
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "peak_cpu_c": 76.0,
+      "phase": "repeat",
+      "round": 1,
+      "samples": 4864,
+      "throttled_cases": 0
+    },
+    {
+      "case_start_cpu_c": {
+        "max": 68.85,
+        "median": 65.55,
+        "min": 55.65,
+        "n": 160,
+        "p95": 67.2
+      },
+      "cases": 160,
+      "mean_cpu_c": 66.25116689053056,
+      "model": "hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M",
+      "peak_cpu_c": 76.0,
+      "phase": "warm",
+      "round": 1,
+      "samples": 41692,
+      "throttled_cases": 0
+    }
+  ]
+}
