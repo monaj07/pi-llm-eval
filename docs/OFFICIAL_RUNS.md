@@ -187,6 +187,6 @@ python3 tools/publish.py add results/official_v1_7_off --name pi5-off-official
 python3 tools/publish.py build
 ```
 
-Publish thinking-off runs with `--rounds 1-3`, whatever the number of models. If a run stops partway, publish only its complete rounds the same way, and add `--note "why"` when readers need to know. `--flag "MODEL=text"` shows a warning in that model's memory column.
+Publish thinking-off runs with `--rounds 1-3`, whatever the number of models. If a run stops partway, publish only its complete rounds the same way, and add `--note "why"` when readers need to know. `--flag "MODEL=text"` shows a warning in that model's memory column. `--models MODEL …` publishes only the named models of a multi-model run, for example when another model in it failed for reasons of its own; each is checked as if it had run alone, and the manifest records the run's full model list.
 
 A run counts as official when it records a `--setup`. In the README, its rows replace the exploratory rows (marked †) for the same model and thinking mode.

@@ -243,8 +243,16 @@ def run_problems(manifest, rows, keep=None, allow_errors=False, blocks=()):
     return problems
 
 
-def add(run, name, rounds=None, note=None, flags=(), allow_errors=False):
+def add(run, name, rounds=None, note=None, flags=(), allow_errors=False, models=None):
     manifest = json.loads((run / "manifest.json").read_text())
+    recorded = sorted(manifest.get("models", {}))
+    if models:
+        # Publish only some of a run's models, e.g. when another model in the same run failed for
+        # reasons of its own. Each kept model is checked exactly as in a run of its own.
+        unknown = sorted(set(models) - set(recorded))
+        if unknown:
+            sys.exit(f"--models: {', '.join(unknown)} isn't in this run (it has {', '.join(recorded)})")
+        manifest["models"] = {model: manifest["models"][model] for model in recorded if model in models}
     if manifest.get("status") not in ("complete", "complete_with_errors") and not rounds:
         sys.exit(f"{run} is not a complete run (status {manifest.get('status')!r}). To publish only its "
                  "complete rounds, pass --rounds and a --note saying why the rest are left out.")
@@ -263,6 +271,9 @@ def add(run, name, rounds=None, note=None, flags=(), allow_errors=False):
         lines = lines[:len(rows)]
         if keep is not None:
             lines = [line for row, line in zip(rows, lines) if row["round"] in keep]
+            rows = [row for row in rows if row["round"] in keep]
+        if models:
+            lines = [line for row, line in zip(rows, lines) if row["model"] in manifest["models"]]
         files[file] = lines
     kept_rows = [json.loads(line) for line in files["cases.jsonl"]]
     kept_blocks = [json.loads(line) for line in files["blocks.jsonl"]]
@@ -278,6 +289,10 @@ def add(run, name, rounds=None, note=None, flags=(), allow_errors=False):
         # Recorded in the manifest only; the README shows a note just when one is given.
         published.update({"rounds": sorted(keep), "original_status": manifest.get("status"),
                           "original_rounds": sorted({row["round"] for row in read_rows(run / "cases.jsonl")})})
+    if models and len(manifest["models"]) < len(recorded):
+        # The run's own record (options, status, error counts) stays as it was; this says what was kept.
+        published.update({"models": sorted(manifest["models"]), "original_models": recorded,
+                          "original_status": manifest.get("status")})
     if note:
         published["note"] = note
     if allow_errors:
@@ -1497,12 +1512,15 @@ def main():
     add_command.add_argument("--allow-errors", action="store_true",
                              help="publish although some cases failed with server or connection errors "
                                   "(needs --note)")
+    add_command.add_argument("--models", nargs="+", metavar="MODEL",
+                             help="publish only these models of a multi-model run; each is checked as if "
+                                  "it had run alone, and the manifest records the run's full model list")
     add_command.add_argument("--flag", action="append", default=[], metavar="MODEL=TEXT",
                              help="a warning shown in that model's memory column, e.g. a hang")
     commands.add_parser("build", help="rebuild the README results section and charts")
     args = parser.parse_args()
     if args.command == "add":
-        add(args.run, args.name, args.rounds, args.note, args.flag, args.allow_errors)
+        add(args.run, args.name, args.rounds, args.note, args.flag, args.allow_errors, args.models)
     else:
         build()
 

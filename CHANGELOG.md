@@ -4,6 +4,13 @@ Each run records the suite version in `manifest.json`. Scores are comparable onl
 
 Since protocol 2, runs also record `protocol_version`: how runs are made, separately from the suite version, which covers cases and scoring. A protocol change can alter timings or how failures are classified without changing any case, so it no longer needs a new suite version, which would retire every published result.
 
+## Published results: TwIL-LM3-Pro (2026-12-19)
+
+- **`hf.co/webAI-Official/TwIL-LM3-Pro:Q4_K_M` is published in both modes** (`docs/results/pi5-off-twil-lm3-pro-v1-8` and `pi5-on-twil-lm3-pro-v1-8`). It is text only, scores 45% with thinking off (the top score, statistically tied with the next seven results) and 59% with thinking on (fourth), and gets its own TwIL badge on the site and in the charts.
+- **`tools/publish.py add --models MODEL …` publishes only some models of a multi-model run.** Every check runs on the kept models alone, so a kept model with errors is still refused. Only `models` in the published manifest is narrowed; the run's options, status and error counts stay as recorded, and `published` lists the `original_models`. TwIL-LM3-Pro's thinking-off result comes from a run it shared with Nanbeige4.3-3B, which ran after it.
+- **`nanbeige/Nanbeige4.3-3B:q4_k_m` is left out.** Ollama (0.40.13 on the Pi, 0.40.18 on the Mac) fails every chat request with a `format` with HTTP 400 "Failed to initialize samplers": the llama.cpp runner can't build the grammar from the GGUF's chat template. About half its cases would have counted as failures.
+- **No change to cases, scoring or the protocol:** suite 1.8.0 and protocol 4 stand.
+
 ## Renamed to Pi LLM Eval (2026-12-03)
 
 - **The project is now Pi LLM Eval** (repo `pi-llm-eval`, site `monaj07.github.io/pi-llm-eval`, dataset `monaj07/pi-llm-eval`), a name that says what it does. The runner is now `pi_llm_eval.py` (was `pebble_probe.py`) and the CI variable `PI_LLM_EVAL_REQUIRE_JAIL` (was `PEBBLE_PROBE_REQUIRE_JAIL`). Old repo, site and dataset addresses forward to the new ones.

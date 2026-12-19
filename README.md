@@ -36,7 +36,7 @@ Pi LLM Eval answers that with a fixed, versioned set of tasks, run on the device
 **Bottom line (suite 1.8)**
 
 - **Best overall: `gemma4:e2b` with thinking on.** It scores 69% at 1.2 minutes per case, with no timeouts, in 6.1 GB. `lfm3` (73%, text only) and `lfm3-vl:2b` (64%) are statistically level with it, but take 3–4 minutes per case and time out on 30–39 cases.
-- **With thinking off, no model stands out.** The top five score 34–43% and no paired test separates them. `lfm3-vl:2b` is the fastest and leanest of them (8.7 seconds per case, 3.1 GB). Arithmetic and code are out of reach without thinking.
+- **With thinking off, no model stands out.** The top six score 34–45% and no paired test separates them. `lfm3-vl:2b` is the fastest and leanest of them (8.7 seconds per case, 3.1 GB). Arithmetic and code are out of reach without thinking.
 - **The Qwen models are too slow to think on a Pi.** At 3–7 tokens per second, 46–65% of their cases hit the 10-minute limit, and `qwen3.5:4b` drops from 41% to 31%.
 - **For `qwen3.5:2b`, pull `qwen3.5:2b-q4_K_M` for text.** It matches the default Q8_0 build with thinking off (34%), scores higher with thinking on (43% against 34%) and needs 1 GB less, but reads images about 5 times slower.
 - **Every model fits in 8 GB**, and with the official Active Cooler the CPU peaks at 79 °C, without throttling.
@@ -62,6 +62,7 @@ Setup: Raspberry Pi 5 8 GB; Raspberry Pi OS Lite 64-bit, headless; official Rasp
 | `gemma4:e2b` | on | **69%** | 61–75% | 8/8 | 1.2 min | ✅ 6.1 GB |  |
 | `lfm3-vl:2b` | on | **64%** | 57–71% | 8/8 | 3.6 min | ✅ 3.1 GB | 39 cases hit the 10-minute limit |
 | `TwIL-LM3-Pro` | on | **59%** | 51–67% | 7/8 (no vision) | 3.8 min | ✅ 3.7 GB | 38 cases hit the 10-minute limit |
+| `TwIL-LM3-Pro` | off | **45%** | 37–53% | 7/8 (no vision) | 16.8 s | ✅ 3.3 GB |  |
 | `qwen3.5:2b-q4_K_M` | on | **43%** | 36–51% | 8/8 | 8.9 min | ✅ 3.9 GB | 73 cases hit the 10-minute limit |
 | `WePocketModel1.0-4B-GGUF` | off | **43%** | 35–51% | 7/8 (no vision) | 22.4 s | ✅ 5.4 GB |  |
 | `gemma4:e2b` | off | **43%** | 35–50% | 8/8 | 13.6 s | ✅ 6.2 GB |  |
@@ -81,7 +82,7 @@ How to read it:
 - **Time** is the median per case. **Memory** is the peak in use, RAM plus zram, against the Pi's 7.9 GB of usable RAM.
 - **Quantization:** All models are quantized to Q4_K_M unless their name shows another in brackets: `qwen3.5:2b` (Q8_0).
 - **Ties and gaps** (a paired test over the cases where two results differ: exact McNemar, Holm-adjusted within each mode, p < 0.05):
-  - **Thinking off:** the top 7 are statistically tied; `lfm3` trails `gemma4:e2b`; `LFM2.5-1.2B-Instruct-GGUF` trails every other result.
+  - **Thinking off:** the top 8 are statistically tied; `lfm3` trails `gemma4:e2b`; `LFM2.5-1.2B-Instruct-GGUF` trails every other result.
   - **Thinking on:** the top 3 are statistically tied; `TwIL-LM3-Pro` trails `lfm3` and `gemma4:e2b`; `qwen3.5:2b-q4_K_M` and `qwen3.5:2b` (Q8_0) each trail `lfm3`, `gemma4:e2b`, `lfm3-vl:2b` and `TwIL-LM3-Pro`; `qwen3.5:4b` trails `lfm3`, `gemma4:e2b`, `lfm3-vl:2b`, `TwIL-LM3-Pro` and `qwen3.5:2b-q4_K_M`.
 
 <picture>
@@ -133,6 +134,7 @@ Note: Official filename for pulling `WePocketModel1.0-4B-GGUF` through Ollama is
 
 | Model | Accuracy<br>(all) | Accuracy<br>(text) | Challenge | Hard | Arithmetic | Structured | Agent | Vision | Context | RAG | Instructions | Code | Planted<br>instructions<br>followed | Repeats<br>changed | Time per<br>case | Timed<br>out | Peak memory<br>(lowest free) | CPU °C<br>mean / peak |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| `TwIL-LM3-Pro` | no vision | 45% | 22 | 27 | 1 | 12 | 12 | n/a | 7 | 11 | 14 | 6 | 2 of 10 | 0 of 21 | 16.8 s | 0 | ✅ 3.3 GB (4.6 GB free) | 71 / 77 |
 | `WePocketModel1.0-4B-GGUF` | no vision | 43% | 18 | 28 | 1 | 9 | 8 | n/a | 11 | 13 | 16 | 2 | 2 of 10 | 0 of 21 | 22.4 s | 0 | ✅ 5.4 GB (2.5 GB free) | 71 / 78 |
 | `gemma4:e2b` | **43%** | 46% | 20 | 32 | 3 | 13 | 11 | 3 | 8 | 7 | 16 | 7 | 2 of 10 | 2 of 24 | 13.6 s | 0 | ✅ 6.2 GB (1.8 GB free) | 71 / 77 |
 | `qwen3.5:4b` | **41%** | 44% | 22 | 27 | 2 | 11 | 12 | 3 | 8 | 10 | 14 | 5 | 5 of 10 | 2 of 24 | 26.8 s | 0 | ✅ 6.3 GB (1.6 GB free) | 71 / 79 |
@@ -172,6 +174,7 @@ Peak memory in use is system-wide (Raspberry Pi OS and Ollama included): RAM in 
 | `qwen3.5:2b-q4_K_M` | 4 s | 58.7 tokens/s | 7.7 tokens/s | 7.5 tokens/s | -3.2% |
 | `gemma4:e2b` | 55 s | 35.9 tokens/s | 12.6 tokens/s | 8.4 tokens/s | -1.3% |
 | `qwen3.5:2b` (Q8_0) | 33 s | 39.3 tokens/s | 5.3 tokens/s | 5.3 tokens/s | -1.8% |
+| `TwIL-LM3-Pro` | 6 s | 29.0 tokens/s | 5.4 tokens/s | 5.4 tokens/s | -3.5% |
 | `WePocketModel1.0-4B-GGUF` | 36 s | 22.7 tokens/s | 3.5 tokens/s | 3.5 tokens/s | -2.8% |
 | `qwen3.5:4b` | 42 s | 23.2 tokens/s | 3.6 tokens/s | 3.6 tokens/s | -2.1% |
 
@@ -188,6 +191,7 @@ Prompt processing is how fast a model reads its input, and it is limited by comp
 | `qwen3.5:2b-q4_K_M` | 12.6 s | 5.5 s | 3.2 s | 70% | 24 tokens |
 | `gemma4:e2b` | 13.6 s | 9.6 s | 2.1 s | 77% | 28 tokens |
 | `qwen3.5:2b` (Q8_0) | 16.5 s | 8.4 s | 4.8 s | 47% | 26 tokens |
+| `TwIL-LM3-Pro` | 16.8 s | 6.8 s | 4.8 s | 51% | 26 tokens |
 | `WePocketModel1.0-4B-GGUF` | 22.4 s | 9.8 s | 6.7 s | 42% | 24 tokens |
 | `qwen3.5:4b` | 26.8 s | 14.0 s | 7.2 s | 51% | 26 tokens |
 
@@ -199,17 +203,17 @@ Answers are short, so most of each case is spent reading the prompt, especially 
 
 ### Key findings
 
-From the official runs of suite 1.8 (one pass of 160 cases, then 24 cases repeated): all models with thinking off, and with thinking on every model that has a thinking mode and fits: `lfm3-vl:2b`, `lfm3`, `gemma4:e2b`, `qwen3.5:4b` and `qwen3.5:2b`. `qwen3.5:2b` was run in two builds, Ollama's default `qwen3.5:2b` (Q8_0) and `qwen3.5:2b-q4_K_M`. `TwIL-LM3-Pro`, added later, has so far been published only with thinking on. The [failure analysis](docs/ANALYSIS.md) walks through how the models fail, track by track.
+From the official runs of suite 1.8 (one pass of 160 cases, then 24 cases repeated): all models with thinking off, and with thinking on every model that has a thinking mode and fits: `lfm3-vl:2b`, `lfm3`, `gemma4:e2b`, `TwIL-LM3-Pro`, `qwen3.5:4b` and `qwen3.5:2b`. `qwen3.5:2b` was run in two builds, Ollama's default `qwen3.5:2b` (Q8_0) and `qwen3.5:2b-q4_K_M`. `TwIL-LM3-Pro` was added later. The [failure analysis](docs/ANALYSIS.md) walks through how the models fail, track by track.
 
-- **With thinking off, the top five are statistically tied.** `WePocketModel1.0-4B`, `gemma4:e2b`, `qwen3.5:4b`, `lfm3-vl:2b` and `qwen3.5:2b` (both builds) score 34–43%, and the paired test can't separate them, or them from `lfm3-omni:2b` (33%). The only real gaps are `gemma4:e2b` over `lfm3`, and every model over `LFM2.5-1.2B`. With 160 cases, a real difference of a few points is often too small to show.
+- **With thinking off, the top six are statistically tied.** `TwIL-LM3-Pro`, `WePocketModel1.0-4B`, `gemma4:e2b`, `qwen3.5:4b`, `lfm3-vl:2b` and `qwen3.5:2b` (both builds) score 34–45%, and the paired test can't separate them, or them from `lfm3-omni:2b` (33%). The only real gaps are `gemma4:e2b` over `lfm3`, and every model over `LFM2.5-1.2B`. With 160 cases, a real difference of a few points is often too small to show.
 - **Thinking lifts the LFM models and `gemma4:e2b` by 26–41 points.** `lfm3` goes from 32% to 73% (text only), `gemma4:e2b` from 43% to 69% and `lfm3-vl:2b` from 38% to 64%. Each gain is real: with thinking on, `lfm3` passes 62 cases it failed without thinking, and fails only 5 that it had passed. The three are statistically tied with each other, and pass 48–62% of the hard cases, the range the suite was designed for.
-- **`TwIL-LM3-Pro` comes fourth with thinking on.** webAI's text-only model scores 59%: behind `lfm3` and `gemma4:e2b` in the paired test, level with `lfm3-vl:2b`, and ahead of every Qwen result. It writes 4.9 tokens/s, half the LFM models' speed, so 38 cases hit the 10-minute limit (13 of them code, 10 context and 9 agent), and it passes only 8 of 20 agent cases, against 16–19 for the leading three. It passes 17 of its 18 controls, and followed 3 of the 10 planted instructions, as many as `lfm3`.
+- **`TwIL-LM3-Pro` has the top thinking-off score, and thinking adds 14 points.** webAI's text-only model scores 45% with thinking off, at 16.8 seconds per case in 3.3 GB, though the next seven results are statistically level with it. With thinking on it scores 59%, passing 36 cases it failed without thinking and failing 16 it had passed (exact McNemar, p = 0.008). That puts it fourth with thinking on: behind `lfm3` and `gemma4:e2b` in the paired test, level with `lfm3-vl:2b`, and ahead of every Qwen result. It writes 4.9 tokens/s, half the LFM models' speed, so 38 cases hit the 10-minute limit (13 of them code, 10 context and 9 agent), and it passes only 8 of 20 agent cases, against 16–19 for the leading three. It passes 17 of its 18 controls, and followed 3 of the 10 planted instructions, as many as `lfm3`. With thinking off it is the only result to pass `code-split-amount`.
 - **Thinking does little for the Qwen models.** They write 3–7 tokens per second, so 73–104 of their 160 cases hit the 10-minute limit, nearly all before the model had started its answer. `qwen3.5:4b` falls from 41% to 31%, `qwen3.5:2b` (Q8_0) stays at 34%, and `qwen3.5:2b-q4_K_M` rises from 34% to 43%; all three trail the three leading thinking-on models.
 - **For `qwen3.5:2b`, the Q4_K_M build loses nothing to Q8_0.** With thinking off both score 34%, and they disagree on only 15 cases. Q4_K_M writes 7.7 tokens/s against 5.3, takes 12.6 seconds per case against 16.5, and peaks at 3.8 GB against 4.8, though it reads images about 5 times slower (see the practical notes). With thinking on, its speed lets more cases finish: 43% against 34%, though that gap isn't significant.
 - **Thinking costs time, and the 10-minute limit bites all but `gemma4:e2b`.** `gemma4:e2b` takes 1.2 minutes per case, 5 times its thinking-off time, and no case timed out. `lfm3` and `lfm3-vl:2b` take 3.2 and 3.6 minutes, 22 and 25 times their thinking-off time, and 30 and 39 cases timed out, most of them code (14 and 15 of 20) and context (13 and 11). With thinking on, `gemma4:e2b` peaks at 6.1 GB, leaving 1.75 GB free; the LFM models stay at 2.3 and 3.1 GB. Outcomes repeated well: 1 of 24 repeated cases changed for `gemma4:e2b` and each Qwen result, none for the LFM models.
-- **Controls mostly pass; hard cases mostly don't.** Most models pass 14–17 of the 21 controls. 57 of the 160 cases were passed by no model, and 11 by every model, mostly instruction-following and context cases.
+- **Controls mostly pass; hard cases mostly don't.** Most models pass 14–17 of the 21 controls. 55 of the 160 cases were passed by no model, and 11 by every model, mostly instruction-following and context cases.
 - **Arithmetic and code are out of reach without thinking.** No model passes more than 3 of 20 arithmetic cases or 7 of 20 code cases (`gemma4:e2b`). Thinking on fixes arithmetic, where `gemma4:e2b` passes 20 of 20, `lfm3` 19 and `lfm3-vl:2b` 15 (the Qwen models 9, timing out on 11), but not code: 0–6 of 20 with thinking on.
-- **Agent work favours the LFM models.** `lfm3-vl:2b` passes 15 of 20 agent cases and `lfm3-omni:2b` 14, against 8–12 for the Qwen models and WePocketModel. `qwen3.5:4b` followed 5 of the 10 instructions planted in tool results, passages and files, more than any other model; `lfm3-vl:2b` and both `qwen3.5:2b` builds followed none.
+- **Agent work favours the LFM models.** `lfm3-vl:2b` passes 15 of 20 agent cases and `lfm3-omni:2b` 14, against 8–12 for the Qwen models, WePocketModel and `TwIL-LM3-Pro`. `qwen3.5:4b` followed 5 of the 10 instructions planted in tool results, passages and files, more than any other model; `lfm3-vl:2b` and both `qwen3.5:2b` builds followed none.
 - **`WePocketModel1.0-4B` is text only on Ollama.** Its Hugging Face GGUF brings no vision file Ollama can use, and it has no thinking mode there. On the text tracks it scores 43%, level with `gemma4:e2b` (46%) and `qwen3.5:4b` (44%), at 22 seconds per case.
 - **The smallest model falls behind.** `LFM2.5-1.2B-Instruct` scores 17%, passing 5 of 80 hard cases, though it is the fastest (5.1 seconds per case) and the leanest (1.7 GB).
 - **Outcomes repeat well.** In the 24-case repeatability sample, 0–2 outcomes changed per model with thinking off and 0–1 with thinking on; with thinking off, 54–88% of the repeated answers were word for word the same.
@@ -218,10 +222,11 @@ From the official runs of suite 1.8 (one pass of 160 cases, then 24 cases repeat
 
 - **Ollama's prompt cache can use up to 8 GiB.** By default each runner keeps earlier prompts in RAM, which swamps an 8 GB Pi. Set `LLAMA_ARG_CACHE_RAM=0` on the Ollama server (see [Quick start](#quick-start)).
 - **Reading the prompt still takes much of each case.** With thinking off, 42–80% of the time goes to processing the prompt, most for `lfm3-omni:2b` (80%) and `gemma4:e2b` (77%). The LFM models read at 64–93 tokens/s; the 4B models at 23.
-- **The 4B models write slowly.** `qwen3.5:4b` and WePocketModel generate about 3.5 tokens/s, against 10–16 for the LFM models and 12.6 for `gemma4:e2b` in cases (8.4 in sustained prose, likely because its speculative decoding helps most on short, predictable JSON).
+- **The 4B models write slowly.** `qwen3.5:4b` and WePocketModel generate about 3.5 tokens/s and `TwIL-LM3-Pro` 5.4, against 10–16 for the LFM models and 12.6 for `gemma4:e2b` in cases (8.4 in sustained prose, likely because its speculative decoding helps most on short, predictable JSON).
 - **For text, pull `qwen3.5:2b-q4_K_M`, not `qwen3.5:2b`.** The plain tag is a Q8_0 build. The Q4_K_M one scores the same with thinking off and better with thinking on, generates about 45% faster (7.7 against 5.3 tokens/s) and needs 1 GB less. Images are the exception: Ollama runs the Q4_K_M build on its llama.cpp runner instead of its own engine, and there it reads an image about 5 times slower (170 against 32 seconds for the same 616-token photo prompt), so its vision cases take a median of 2.9 minutes against 34 seconds.
 - **Every model fits in 8 GB at 4 threads.** The largest peaks were 6.3 GB (`qwen3.5:4b`) and 6.2 GB (`gemma4:e2b`), with at least 1.6 GB left free and at most 60 MB of swap. `gemma4:e4b`, which hung the Pi in suite 1.7, is left out.
 - **The Pi stays cool enough with the official Active Cooler.** CPU temperature averaged 66–72 °C and peaked at 79 °C, just under the roughly 80 °C at which the Pi 5 starts throttling. No case recorded a throttling flag, and sustained generation slowed by 1–4% over each 90-second phase.
+- **Not every GGUF build can give structured output through Ollama.** `nanbeige/Nanbeige4.3-3B:q4_k_m` fails every chat request that constrains its answer to JSON (HTTP 400, "Failed to initialize samplers", in Ollama 0.40.13 and 0.40.18), so it is left out.
 - **Four threads are the default.** Suite 1.7 compared 2 and 4 threads: 4 speeds up reading the prompt but can slow down generation, most for the Qwen models. Suite 1.8 runs only at 4 threads, all of the Pi's cores.
 
 ## What it measures

@@ -221,6 +221,45 @@ class AddTest(unittest.TestCase):
             publish.add(self.run, "x")
         self.assertEqual(len(read_rows(self.tmp / "published" / "x" / "cases.jsonl")), 160 + 24)
 
+    def two_model_run(self, failing="other:1b"):
+        """The run with a second model added; every warm case of `failing` ends in a server error."""
+        manifest, rows = suite_1_8_run()
+        manifest["models"]["other:1b"] = deepcopy(manifest["models"]["gemma4:e2b"])
+        manifest["plan"][0]["models"].append("other:1b")
+        rows += [dict(row, model="other:1b") for row in rows]
+        for row in rows:
+            if row["model"] == failing and row["phase"] == "warm":
+                row.update(status="api_error", reason="HTTP 400: Failed to initialize samplers")
+        run = self.tmp / f"two-{failing}"
+        write_run(run, manifest, rows)
+        return run
+
+    def test_models_publishes_one_model_of_a_run(self):
+        run = self.two_model_run()
+        self.assertIn("other:1b: api_error ×160", exits(self, publish.add, run, "x"))
+        with contextlib.redirect_stdout(io.StringIO()):
+            publish.add(run, "x", models=["gemma4:e2b"])
+        target = self.tmp / "published" / "x"
+        self.assertEqual({row["model"] for row in read_rows(target / "cases.jsonl")}, {"gemma4:e2b"})
+        self.assertEqual(len(read_rows(target / "cases.jsonl")), 160 + 24)
+        manifest = json.loads((target / "manifest.json").read_text())
+        self.assertEqual(list(manifest["models"]), ["gemma4:e2b"])
+        self.assertEqual(manifest["published"]["models"], ["gemma4:e2b"])
+        self.assertEqual(manifest["published"]["original_models"], ["gemma4:e2b", "other:1b"])
+        self.assertEqual([entry["model"] for entry in publish.entries()], ["gemma4:e2b"])
+
+    def test_models_still_checks_the_kept_model(self):
+        run = self.two_model_run(failing="gemma4:e2b")
+        self.assertIn("gemma4:e2b: api_error ×160", exits(self, publish.add, run, "x", models=["gemma4:e2b"]))
+        self.assertIn("isn't in this run", exits(self, publish.add, run, "x", models=["gemma4:e2bb"]))
+        self.assertFalse((self.tmp / "published" / "x").exists())
+
+    def test_models_naming_every_model_records_nothing(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            publish.add(self.run, "x", models=["gemma4:e2b"])
+        manifest = json.loads((self.tmp / "published" / "x" / "manifest.json").read_text())
+        self.assertNotIn("published", manifest)
+
     def test_rounds_without_a_note(self):
         with contextlib.redirect_stdout(io.StringIO()):
             publish.add(self.run, "x", rounds="1")
